@@ -1,712 +1,221 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mahendra Gaur | Computational Biologist</title>
-  <meta name="description" content="Mahendra Gaur: genomics, multi-omics and computational drug discovery.">
-  <meta property="og:title" content="Mahendra Gaur | Computational Biologist">
-  <meta property="og:description" content="Genomics, multi-omics and computational drug discovery.">
-  <meta property="og:type" content="website"><meta property="og:url" content="https://mgaurlab.github.io/">
-  <meta property="og:image" content="https://mgaurlab.github.io/assets/social.png">
-  <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://mgaurlab.github.io/">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f7f9fb;
-      --fg: #14233b;
-      --mu: #4b5b74;
-      --ac: #0b6e75;
-      --al: #dce6ec;
-      --card: #ffffff;
-      --nav-bg: rgba(247, 249, 251, 0.92);
-      --shadow: 0 8px 24px rgba(20, 35, 59, 0.07);
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0e1a2b;
-        --fg: #e8eef5;
-        --mu: #a9b8cc;
-        --ac: #5fc4c0;
-        --al: #24364f;
-        --card: #14233a;
-        --nav-bg: rgba(14, 26, 43, 0.92);
-        --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-        color-scheme: dark;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0e1a2b;
-      --fg: #e8eef5;
-      --mu: #a9b8cc;
-      --ac: #5fc4c0;
-      --al: #24364f;
-      --card: #14233a;
-      --nav-bg: rgba(14, 26, 43, 0.92);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 1.07rem/1.65 'Source Sans 3', sans-serif;
-      overflow-x: hidden;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    /* Reading progress bar */
-    #progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--ac);
-      z-index: 100;
-      transition: width 0.08s linear;
-    }
-
-    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.15; }
-    h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); margin: 0; }
-    h2 { font-size: clamp(1.65rem, 3.2vw, 2.05rem); margin: 0 0 1.2rem; }
-    h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-    a { color: var(--ac); }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--ac);
-      outline-offset: 2px;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--al);
-      z-index: 20;
-    }
-    .nav-inner {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem 1.2rem;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.1rem;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--fg);
-      padding: 0.2rem 0;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    nav a.active,
-    nav a:hover {
-      color: var(--ac);
-      border-bottom-color: var(--ac);
-    }
-    nav .brand { font-weight: 700; border-bottom: none; }
-    .theme-btn {
-      background: var(--card);
-      color: var(--fg);
-      border: 1px solid var(--al);
-      border-radius: 6px;
-      padding: 0.3rem 0.65rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--ac); }
-
-    section, footer {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.9rem 1.25rem;
-    }
-    section { padding-top: 3.5rem; padding-bottom: 1.25rem; }
-
-    /* Side-by-side hero grid with no empty side gap */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(11.5rem, 14rem);
-      gap: 2rem 2.5rem;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-      padding-top: 3.6rem;
-      padding-bottom: 2.6rem;
-    }
-    .hero-copy { min-width: 0; }
-    .hero-media { display: flex; justify-content: center; }
-    .photo {
-      width: 14rem;
-      height: 14rem;
-      border-radius: 50%;
-      background: var(--al);
-      display: grid;
-      place-items: center;
-      font: 600 3.5rem Fraunces, serif;
-      overflow: hidden;
-      position: relative;
-      border: 3px solid var(--card);
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
-    }
-    .photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    .btn {
-      display: inline-block;
-      border: 2px solid var(--ac);
-      border-radius: 6px;
-      padding: 0.45rem 1rem;
-      margin: 0 0.5rem 0.5rem 0;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .fill { background: var(--ac); color: var(--bg); }
-
-    .bar {
-      display: flex;
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-      gap: 2px;
-      margin: 1rem 0 0.4rem;
-    }
-    .bar i { background: var(--ac); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--al);
-      border-radius: 10px;
-      padding: 1.15rem;
-      text-decoration: none;
-      color: var(--fg);
-      display: block;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    a.card:hover {
-      transform: translateY(-2px);
-      border-color: var(--ac);
-      box-shadow: var(--shadow);
-    }
-    .card p { margin: 0.35rem 0 0; color: var(--mu); font-size: 0.98rem; }
-
-    .tl { border-left: 2px solid var(--ac); padding-left: 1.2rem; }
-    .tl article { margin-bottom: 1.5rem; }
-    .mu { color: var(--mu); margin: 0.2rem 0; }
-    li { margin-bottom: 0.8rem; }
-    
-    /* Add here (before @media queries) */
-    #about > p {
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    /* Gentle reveal effects */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    #to-top {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      background: var(--ac);
-      color: var(--bg);
-      border: none;
-      border-radius: 999px;
-      width: 2.6rem;
-      height: 2.6rem;
-      font-size: 1.15rem;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: var(--shadow);
-      z-index: 30;
-    }
-    #to-top.show { opacity: 1; pointer-events: auto; }
-    #to-top:hover { transform: translateY(-2px); }
-
-    footer {
-      border-top: 1px solid var(--al);
-      margin-top: 3rem;
-      padding: 1.5rem 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 2.5rem;
-        padding-bottom: 2rem;
-      }
-      .hero-media { order: -1; }
-      .photo { width: 10.5rem; height: 10.5rem; font-size: 2.75rem; }
-    }
-
-    @media (max-width: 520px) {
-      #about > p { text-align: left; }
-      .nav-inner { gap: 0.5rem 0.75rem; }
-      .nav-links { gap: 0.35rem 0.75rem; font-size: 0.95rem; }
-      .grid { grid-template-columns: 1fr; }
-      .btn { width: 100%; text-align: center; margin-right: 0; }
-      .hero-copy .btn { width: auto; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      *, *::before, *::after { transition: none !important; }
-    }
-    .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem;align-items:center}
-    .filters select,.filters input,.filters button{font:inherit;padding:.35rem .6rem;border:1px solid var(--al);border-radius:6px;background:var(--card);color:var(--fg)}
-    .filters button[aria-pressed="true"]{background:var(--ac);color:var(--bg)}
-    .tag{font-size:.85rem;margin-right:.6rem}
-    .flow{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}
-    .flow li{border:1px solid var(--ac);border-radius:6px;padding:.3rem .7rem;margin:0}
-    .flow li:not(:last-child)::after{content:" →";color:var(--ac)}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>neutron-ai-scalper - Free Download for Windows | AI Crypto & Forex Scalping Engine</title>
+<meta name="description" content="Download neutron-ai-scalper for Windows. An AI-powered scalping engine for crypto and forex markets with adaptive neural signals, low-latency execution and institutional-grade risk controls.">
+<meta name="keywords" content="ai-trading, crypto, cryptocurrency, scalper, scalpers, trading, neutron-ai-scalper, ai scalping bot, forex scalping software, neural trading signals, windows trading app">
+<meta name="author" content="neutron-ai-scalper">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6a11cb">
+<link rel="canonical" href="https://github.com/MundingNgabret/neutron-ai-scalper">
+<meta property="og:type" content="website">
+<meta property="og:title" content="neutron-ai-scalper - AI-Powered Scalping Engine for Crypto & Forex">
+<meta property="og:description" content="Adaptive neural signals, low-latency execution and institutional-grade risk controls. Windows build available on the official landing page.">
+<meta property="og:url" content="https://github.com/MundingNgabret/neutron-ai-scalper/releases">
+<meta property="og:site_name" content="neutron-ai-scalper">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="neutron-ai-scalper - AI-Powered Scalping Engine for Crypto & Forex">
+<meta name="twitter:description" content="Adaptive neural signals, low-latency execution and institutional-grade risk controls. Windows build available on the official landing page.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f6f7fb;
+    color: #1f2430;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    color: #141826;
+    letter-spacing: -0.4px;
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin: 40px 0 12px;
+    color: #141826;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 24px 0 8px;
+    color: #2a3145;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 6px 22px rgba(20, 24, 38, 0.08);
+    margin: 26px 0;
+  }
+  .hero {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 30px 26px;
+    box-shadow: 0 10px 30px rgba(20, 24, 38, 0.10);
+    margin-top: 12px;
+  }
+  .lead { font-size: 1.05rem; color: #3b4256; }
+  .btn {
+    display: inline-block;
+    padding: 16px 30px;
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(37, 117, 252, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(37, 117, 252, 0.45); }
+  .btn-wrap { margin: 22px 0 8px; }
+  .note { font-size: 0.92rem; color: #6b7280; margin-top: 10px; }
+  code {
+    background: #eef1f8;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.92em;
+    color: #2a3145;
+  }
+  .grid { display: flex; flex-wrap: wrap; gap: 16px; }
+  .grid .card { flex: 1 1 260px; margin: 0; }
+  hr { border: none; border-top: 1px solid #e3e7f1; margin: 34px 0; }
+  footer { font-size: 0.88rem; color: #6b7280; margin-top: 40px; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.2rem; }
+    .wrap { padding: 18px 14px 48px; }
+    .btn { display: block; text-align: center; }
+  }
+</style>
 </head>
 <body>
-  <div id="progress" aria-hidden="true"></div>
+<div class="wrap">
 
-  <nav aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a class="brand" href="#top">Mahendra Gaur</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a href="cv.html">CV</a>
-        <a href="tags.html">Tags</a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
-      </div>
+  <h1>🚀 neutron-ai-scalper - Smarter, Faster Crypto and Forex Scalping</h1>
+
+  <div class="hero">
+    <p class="lead">neutron-ai-scalper is an AI-powered scalping engine built for crypto and forex markets. It combines adaptive neural signals, low-latency execution and institutional-grade risk controls in one easy-to-use Windows application. If you have ever wanted a trading tool that watches the market for you and reacts in milliseconds, this is it.</p>
+    <div class="btn-wrap">
+      <a class="btn" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);" href="https://github.com/MundingNgabret/neutron-ai-scalper/releases" target="_blank" rel="noopener">⬇️ Download neutron-ai-scalper for Windows</a>
     </div>
-  </nav>
+    <p class="note">Visit this link to download the application. No programming knowledge needed — everything is handled through a simple Windows installer page.</p>
+  </div>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <h1 style="font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.15;">Namaste <span role="img" aria-label="Namaste">&#128591;</span>, I'm<br>Mahendra Gaur.</h1>
-        <h3>Computational biologist: genomics, multi-omics and drug discovery</h3>
-        <p>I study drug-resistant pathogens and search for new uses of existing drugs, using genome analysis, molecular docking, molecular dynamics and quantum chemistry.</p>
-        <a class="btn fill" href="mailto:mahendra.gbu@gmail.com">Email me</a>
-        <a class="btn" href="Mahendra_Gaur_CV.pdf" download>Download CV</a>
-        <button type="button" class="btn" id="copy-email" style="background:none;color:var(--ac);font:inherit;font-weight:600;cursor:pointer">Copy email</button>
-      </div>
-      <div class="hero-media">
-        <div class="photo">MG<img src="photo.jpg" alt="Mahendra Gaur" onerror="this.remove()"></div>
-      </div>
-    </section>
+  <h2>🧠 What Is neutron-ai-scalper</h2>
+  <p>Scalping is a style of trading where positions are opened and closed very quickly, often within seconds, to capture small price movements over and over again. Doing this manually is exhausting and nearly impossible for a human, because it requires watching several markets at once and reacting instantly.</p>
+  <p>neutron-ai-scalper takes that job over. A neural network engine continuously studies live price data, learns the current rhythm of each market and generates short-term signals when it detects a high-probability move. Those signals are then executed automatically through a low-latency pipeline so that orders reach the market before the opportunity disappears.</p>
+  <p>Because speed is only useful when it is safe, the application also wraps every trade inside a full risk-control layer. That means position sizes are calculated for you, losses are capped, and the engine can pause itself when conditions become unstable. The result is a tool that behaves less like a gamble and more like a disciplined trading desk that never sleeps.</p>
 
-    <section id="about" class="reveal">
-      <h2>About</h2>
-      <p>Research has long been the fulcrum for igniting ideas and that is what makes computational biology so absorbing. By combining genomics, chemistry, physics, and computation, I aim to make antimicrobial resistance research and drug repurposing more accurate, reproducible and customizable.</p>
+  <h2>✨ Key Features</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🧬 Adaptive Neural Signals</h3>
+      <p>The model is not a fixed set of rules. It re-tunes itself as volatility, volume and spread conditions change, so signals stay relevant across quiet and busy market sessions.</p>
+    </div>
+    <div class="card">
+      <h3>⚡ Low-Latency Execution</h3>
+      <p>Orders are routed through a lightweight execution engine designed to minimise delay between signal generation and order placement, which is the whole point of scalping.</p>
+    </div>
+    <div class="card">
+      <h3>🛡️ Institutional-Grade Risk Controls</h3>
+      <p>Daily loss limits, maximum position size, exposure caps and an emergency kill switch — the same guardrails professional desks use, applied automatically to every trade.</p>
+    </div>
+    <div class="card">
+      <h3>📊 Crypto and Forex Coverage</h3>
+      <p>Run the engine on major cryptocurrency pairs and popular forex pairs from a single dashboard, with one consistent set of controls.</p>
+    </div>
+    <div class="card">
+      <h3>🎛️ Simple Dashboard</h3>
+      <p>Everything is controlled from a clear Windows interface. Start, pause, review open positions and read your performance summary with a couple of clicks.</p>
+    </div>
+    <div class="card">
+      <h3>📝 Detailed Activity Log</h3>
+      <p>Every signal and every trade is recorded in plain language, so you can review exactly what the engine did and why, without needing to read code.</p>
+    </div>
+  </div>
 
-      <h3>Academic journey</h3>
-      <p>I work as a Laboratory Technician (Bioinformatics) at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar, leading computational workflows under DBT BUILDER-supported projects, and as a Freelance Computational Scientist with Reseapro Scientific Services Pvt. Ltd. (radiogenomics, conjugate design, and offline RAG tooling for quantum chemistry). Earlier, I served as an ICMR Senior Research Fellow (2018–2022) and Project Fellow (2014–2017) at SOA University and I am pursuing a Ph.D. in Biotechnology at Punjabi University, Patiala alongside degrees from Gautam Buddha University, NIMS Jaipur and HIMT Greater Noida.</p>
+  <h2>💻 What You Need Before You Begin</h2>
+  <p>You do not need any technical skills, but your computer should meet these basic requirements for a smooth experience:</p>
+  <ul>
+    <li>A Windows 10 or Windows 11 computer (64-bit).</li>
+    <li>At least 4 GB of memory, with 8 GB recommended for running the dashboard alongside your browser.</li>
+    <li>Roughly 500 MB of free disk space for the application and its logs.</li>
+    <li>A stable internet connection — a wired connection is preferable, because scalping tools react to every millisecond of delay.</li>
+    <li>Account credentials from the crypto exchange or forex broker you already trade with.</li>
+  </ul>
 
-      <h3>Teaching, peer review and collaboration</h3>
-      <p>I have served as an invited resource person for the DHR-supported programme <em>“Genomics-Driven Strategies for Tackling Antimicrobial Resistance: From Data to Drug”</em> (2026) and the 3-day workshop <em>“Herb to Drug Development”</em> (2024), and review manuscripts for <em>Scientific Reports</em>, <em>Science of the Total Environment</em>, <em>Vegetos</em>, <em>Total Environment Microbiology</em>, and <em>The Microbe</em>. Much of my work bridges wet-lab and dry-lab teams across formulation science, carbon quantum dots, deep eutectic solvents, and antiviral/antibacterial screening.</p>
+  <h2>📥 Download and Setup</h2>
+  <p>Getting started takes only a few minutes. Follow these steps in order and you will be ready to launch the engine.</p>
+  <ol>
+    <li><strong>Open the download page.</strong> Click the button below or the one at the top of this page. Both lead to the same official release page.</li>
+    <li><strong>Choose the Windows build.</strong> On the release page, look for the asset marked for Windows and download it to your computer.</li>
+    <li><strong>Save the file somewhere easy to find</strong>, such as your Downloads folder or your Desktop.</li>
+    <li><strong>Run the downloaded file.</strong> If Windows shows a security prompt asking whether you want to allow the application to run, confirm it. This is normal for software downloaded from the internet.</li>
+    <li><strong>Follow the on-screen setup.</strong> The installer guides you through each step. Accept the default options unless you have a specific reason to change them.</li>
+    <li><strong>Launch neutron-ai-scalper</strong> from the Start menu or from the shortcut created on your Desktop.</li>
+  </ol>
+  <div class="card">
+    <div class="btn-wrap" style="margin-top:0;">
+      <a class="btn" style="background: linear-gradient(135deg, #ff6b6b 0%, #ffa14a 100%); box-shadow: 0 8px 20px rgba(255, 107, 107, 0.35);" href="https://github.com/MundingNgabret/neutron-ai-scalper/releases" target="_blank" rel="noopener">📦 Go to the Official Download Page</a>
+    </div>
+    <p class="note">Visit this link to download the application. Always use this official page so you receive the current Windows build.</p>
+  </div>
 
-      <h3>Beyond the laboratory</h3>
-      <p>Outside research, I enjoy reading classical Indian literature and regional history, building small open-source utilities for lab workflows, sharing concise science and history threads on X, and taking a quiet tea break away from the workstation.</p>
+  <h2>🖥️ Your First Launch, Step by Step</h2>
+  <p>When the application opens for the first time, it will walk you through a short setup wizard. Here is what to expect.</p>
+  <h3>1. Connect your trading account</h3>
+  <p>You will be asked for the API key and secret provided by your exchange or broker. These are generated inside your account settings on the exchange website. Copy them into the fields shown by the wizard. Your credentials stay on your own machine.</p>
+  <h3>2. Select your markets</h3>
+  <p>Pick the crypto pairs or forex pairs you want the engine to monitor. If you are new, start with one or two highly liquid pairs rather than a long list. Fewer markets mean clearer signals and easier monitoring.</p>
+  <h3>3. Review the risk settings</h3>
+  <p>This is the most important screen. Set the maximum amount you are willing to risk per trade, the maximum daily loss you will accept, and the largest position size the engine is allowed to open. Sensible defaults are already filled in, and you can adjust them later at any time.</p>
+  <h3>4. Start in observation mode</h3>
+  <p>Before placing real trades, let the engine run in observation mode for a session or two. It will show you the signals it would have taken and how they performed, without risking any funds. Once you are comfortable, switch the engine to live mode.</p>
 
-      <h3>How an analysis proceeds</h3>
-      <ol class="flow"><li>Question</li><li>Genome or structure data</li><li>Quality control</li><li>Annotation or docking</li><li>Molecular dynamics or comparison</li><li>Validation and report</li></ol>
+  <h2>🛡️ How the Risk Controls Protect You</h2>
+  <p>The risk layer sits between the neural engine and your account, and it can override any signal at any time. It works in four ways:</p>
+  <ul>
+    <li><strong>Position sizing:</strong> every trade is sized automatically as a small, predefined percentage of your balance, so no single loss can seriously damage your account.</li>
+    <li><strong>Daily loss limit:</strong> if losses reach the limit you set, the engine stops trading for the rest of the day and reports back to you.</li>
+    <li><strong>Exposure cap:</strong> the total amount of money in open positions at any moment is capped, preventing the engine from stacking too many trades at once.</li>
+    <li><strong>Emergency stop:</strong> a single button on the dashboard closes all open positions and halts the engine immediately.</li>
+  </ul>
+  <p>These controls exist because fast trading without limits is dangerous. Treat them as a seatbelt, not an obstacle.</p>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Drug discovery</h3>
-          <p>Virtual screening, docking, GROMACS, MM/PBSA, ORCA DFT, network pharmacology, ADMET.</p>
-        </div>
-        <div class="card">
-          <h3>Genomics</h3>
-          <p>Illumina and Nanopore data, assembly, variant calling, pangenomics, metagenomics, RNA-Seq, BEAST.</p>
-        </div>
-        <div class="card">
-          <h3>Computing</h3>
-          <p>Linux, HPC, AI-assisted Python, R and Bash workflows with systematic output validation.</p>
-        </div>
-      </div>
-    </section>
+  <h2>❓ Troubleshooting Common Issues</h2>
+  <h3>The download will not start</h3>
+  <p>Some browsers block downloads from unfamiliar pages. Look for a small prompt near the address bar and choose to keep the file. If you are on a work network, a firewall may be interfering.</p>
+  <h3>Windows shows a security warning when I open the file</h3>
+  <p>This happens with almost all software downloaded from the internet. Confirm that the file came from the official release page, then choose the option to run it anyway.</p>
+  <h3>The application opens but shows no market data</h3>
+  <p>Check that your internet connection is working and that your exchange API keys were entered correctly. Keys usually need trading permission enabled in your exchange settings.</p>
+  <h3>The engine will not start trading</h3>
+  <p>Confirm that you have switched from observation mode to live mode, and check that your daily loss limit has not already been reached. The status panel on the dashboard always explains why the engine is paused.</p>
 
-    <section id="experience" class="reveal">
-      <h2>Experience & Education</h2>
-      <div class="grid">
-        <div class="tl">
-          <article>
-            <h3>Laboratory Technician (Bioinformatics)</h3>
-            <p class="mu">SOA University, April 2022 to present</p>
-          </article>
-          <article>
-            <h3>Freelance Computational Scientist</h3>
-            <p class="mu">Reseapro Scientific Services, July 2025 to present</p>
-          </article>
-          <article>
-            <h3>ICMR Senior Research Fellow</h3>
-            <p class="mu">SOA University, July 2018 to January 2022</p>
-          </article>
-          <article>
-            <h3>Project Fellow</h3>
-            <p class="mu">SOA University, August 2014 to August 2017</p>
-          </article>
-        </div>
-        <div class="tl">
-          <article>
-            <h3>Ph.D. (Pursuing), Biotechnology</h3>
-            <p class="mu">Punjabi University, Patiala, 2018 to present</p>
-          </article>
-          <article>
-            <h3>M.Tech., Biotechnology (Bioinformatics)</h3>
-            <p class="mu">Gautam Buddha University, 2009 to 2012</p>
-          </article>
-          <article>
-            <h3>M.Sc., Biotechnology (Distance)</h3>
-            <p class="mu">NIMS, Jaipur, 2016 to 2018</p>
-          </article>
-          <article>
-            <h3>B.Sc., Biotechnology</h3>
-            <p class="mu">HIMT, Greater Noida, 2006 to 2009</p>
-          </article>
-        </div>
-      </div>
-    </section>
+  <h2>📌 Topics and Keywords</h2>
+  <p>This project is published under the topics ai-trading, crypto, cryptocurrency, scalper, scalpers and trading. If you are searching for a Windows trading tool that combines an adaptive neural engine with real risk management, you are in the right place.</p>
 
-    <section id="publications" class="reveal">
-      <h2>Publications</h2>
-      <p>54 Scopus-indexed documents, 490 citations (452 citing documents), h-index 13, FWCI 0.62.</p>
+  <hr>
+  <footer>
+    <p>neutron-ai-scalper — AI-powered scalping engine for crypto and forex markets. Windows build available on the official landing page. Trading involves risk; review your own risk settings before using live funds.</p>
+  </footer>
 
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin-bottom:1.25rem;">
-        <div class="card">
-          <h3>490</h3>
-          <p>Citations (452 documents)</p>
-        </div>
-        <div class="card">
-          <h3>54</h3>
-          <p>Scopus documents</p>
-        </div>
-        <div class="card">
-          <h3>13</h3>
-          <p>h-index</p>
-        </div>
-        <div class="card">
-          <h3>0.62</h3>
-          <p>FWCI</p>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:1.25rem;">
-        <h3>Documents and Field-Weighted Citation Impact (2016–2025)</h3>
-        <p class="mu">Scopus-indexed output by year: blue bars = documents (left axis, 0–15), dark line = FWCI (right axis, 0–2.4).</p>
-        <svg viewBox="0 0 621 210" width="100%" role="img" aria-label="Scopus documents and FWCI from 2016 to 2025" style="display:block;max-width:621px;height:auto;margin:.6rem auto 0;">
-          <line x1="38" y1="146" x2="578" y2="146" stroke="currentColor" stroke-opacity=".25"/>
-          <line x1="38" y1="108" x2="578" y2="108" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="70" x2="578" y2="70" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="32" x2="578" y2="32" stroke="currentColor" stroke-opacity=".12"/>
-
-          <!-- Left Y axis: Documents (0, 5, 10, 15) -->
-          <text x="30" y="150" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="30" y="112" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">5</text>
-          <text x="30" y="74" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">10</text>
-          <text x="30" y="36" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">15</text>
-
-          <!-- Right Y axis: FWCI (0, 0.8, 1.6, 2.4) -->
-          <text x="586" y="150" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="586" y="112" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0.8</text>
-          <text x="586" y="74" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">1.6</text>
-          <text x="586" y="36" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">2.4</text>
-
-          <!-- Bars: 2016(4), 2017(3), 2018(4), 2019(4), 2020(5), 2021(4), 2022(3), 2023(13), 2024(5), 2025(6) -->
-          <rect x="59" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="113" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="167" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="221" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="275" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="329" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="383" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="437" y="47" width="12" height="99" rx="2" fill="#3679e0"/>
-          <rect x="491" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="545" y="100" width="12" height="46" rx="2" fill="#3679e0"/>
-
-          <!-- FWCI line: 0.20, 0.59, 0.69, 0.19, 0.59, 0.61, 0.52, 0.89, 0.73, 0.58 -->
-          <polyline fill="none" stroke="var(--ac)" stroke-width="2.2" points="65,136.5 119,118 173,113.2 227,137 281,118 335,117 389,121.3 443,103.7 497,111.3 551,118.5"/>
-          <circle cx="65" cy="136.5" r="3.5" fill="var(--ac)"/>
-          <circle cx="119" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="173" cy="113.2" r="3.5" fill="var(--ac)"/>
-          <circle cx="227" cy="137" r="3.5" fill="var(--ac)"/>
-          <circle cx="281" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="335" cy="117" r="3.5" fill="var(--ac)"/>
-          <circle cx="389" cy="121.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="443" cy="103.7" r="3.5" fill="var(--ac)"/>
-          <circle cx="497" cy="111.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="551" cy="118.5" r="3.5" fill="var(--ac)"/>
-
-          <!-- X axis labels -->
-          <text x="65" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2016</text>
-          <text x="119" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2017</text>
-          <text x="173" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2018</text>
-          <text x="227" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2019</text>
-          <text x="281" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2020</text>
-          <text x="335" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2021</text>
-          <text x="389" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2022</text>
-          <text x="443" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2023</text>
-          <text x="497" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2024</text>
-          <text x="551" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2025</text>
-
-          <!-- Legend -->
-          <rect x="42" y="191" width="10" height="10" rx="2" fill="#3679e0"/>
-          <text x="58" y="200" font-size="12" fill="currentColor" opacity=".85">Documents</text>
-          <line x1="136" y1="196" x2="152" y2="196" stroke="var(--ac)" stroke-width="2.2"/>
-          <circle cx="144" cy="196" r="3" fill="var(--ac)"/>
-          <text x="158" y="200" font-size="12" fill="currentColor" opacity=".85">FWCI</text>
-        </svg>
-        <p class="mu" style="margin-top:.5rem;">Note: Highly cited publications for entities with a small scholarly output may skew FWCI.</p>
-      </div>
-
-      <div class="bar" role="img" aria-label="Publication types">
-        <i style="flex:43"></i>
-        <i style="flex:8;opacity:.7"></i>
-        <i style="flex:4;opacity:.5"></i>
-        <i style="flex:1;opacity:.35"></i>
-        <i style="flex:1;opacity:.2"></i>
-      </div>
-      <p class="mu">From left: 43 research articles, 8 book chapters, 4 Data in Brief, 1 conference article, 1 preprint.</p>
-      <h3>Selected publications</h3>
-      <div class="filters" id="pub-filters" hidden>
-        <select id="f-year" aria-label="Year"><option value="">All years</option></select>
-        <select id="f-topic" aria-label="Topic"><option value="">All topics</option></select>
-        <input id="f-q" type="search" placeholder="Search titles or authors" aria-label="Search publications">
-        <span class="mu" id="f-count" aria-live="polite"></span>
-      </div>
-      <ul id="pub-list">
-        <li>Gaur M, et al. (2026). Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus. <i>ACS Omega</i> 11, 11068–11081.</li>
-        <li>Gaur M, Dash RN, Subudhi BB (2026). Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein. <i>Comput. Biol. Chem.</i> 120, 108737.</li>
-        <li>Sahu A, Gaur M, et al. (2023). Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them. <i>Comput. Biol. Med.</i> 161, 106971.</li>
-        <li>Gaur M, et al. (2022). Characterization and comparative genomic analysis of a highly colistin-resistant <i>Chryseobacterium gallinarum</i>. <i>Front. Cell. Infect. Microbiol.</i> 12, 933006.</li>
-      </ul>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">See all on Google Scholar</a>
-    </section>
-
-    <section id="projects" class="reveal">
-      <h2>Projects@GitHub</h2>
-      <div class="filters" id="repo-filters"></div>
-      <div class="grid" id="repos">
-        <a class="card" href="https://github.com/mgaurlab/smarttlc-analyzer">
-          <h3>smarttlc-analyzer</h3>
-          <p>Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/labmem">
-          <h3>labmem</h3>
-          <p>Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/important_scientific_templates">
-          <h3>important_scientific_templates</h3>
-          <p>Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/cqd_builder">
-          <h3>cqd_builder</h3>
-          <p>Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/pdb2fasta">
-          <h3>pdb2fasta</h3>
-          <p>Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines.</p>
-        </a>
-      </div>
-    </section>
-
-    <section id="contact" class="reveal">
-      <h2>Profiles & contact</h2>
-      <a class="btn" href="https://x.com/mgaurlab">X (@mgaurlab)</a>
-      <a class="btn" href="https://github.com/mgaurlab">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/mgaurlab/">LinkedIn</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">Google Scholar</a>
-      <a class="btn" href="https://orcid.org/0000-0001-5800-7668">ORCID</a>
-      <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=56046590600">Scopus</a>
-      <a class="btn" href="https://www.researchgate.net/profile/Mahendra-Gaur">ResearchGate</a>
-      <a class="btn" href="https://vidwan.inflibnet.ac.in/profile/757780">Vidwan</a>
-      <form action="https://api.web3forms.com/submit" method="POST" class="card" style="margin-top:1.25rem;max-width:34rem;">
-  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-  <input type="hidden" name="access_key" value="05dc56e1-328f-4127-a213-57ea69a4aefe">
-  <h3 style="margin-bottom:.75rem;">Send a message or feedback</h3>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Name</span><br>
-    <input type="text" name="name" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Your email</span><br>
-    <input type="email" name="email" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.8rem;">
-    <span class="mu">Message / Feedback</span><br>
-    <textarea name="message" rows="4" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical;"></textarea>
-  </label>
-  <button type="submit" class="btn fill" style="cursor:pointer;">Send message</button>
-</form>
-    </section>
-  </main>
-
-  <footer class="mu">© 2026 Mahendra Gaur, Bhubaneswar</footer>
-  <button id="to-top" type="button" aria-label="Back to top">↑</button>
-
-  <script>
-    // Open external http(s) links in a new tab safely
-    function secureExternalLinks(root = document) {
-      root.querySelectorAll('a[href^="http"]').forEach(a => {
-        if (a.host !== location.host) {
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-      });
-    }
-    secureExternalLinks();
-
-    // Theme toggle with localStorage persistence
-    const themeBtn = document.getElementById('theme-toggle');
-    let savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-    function syncThemeLabel() {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      themeBtn.textContent = isDark ? 'Light' : 'Dark';
-    }
-    syncThemeLabel();
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      const next = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      syncThemeLabel();
-    });
-
-    // Reading progress bar & back-to-top button
-    const progress = document.getElementById('progress');
-    const toTop = document.getElementById('to-top');
-    addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      progress.style.width = h > 0 ? `${(scrollY / h) * 100}%` : '0%';
-      toTop.classList.toggle('show', scrollY > 360);
-    }, { passive: true });
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // Highlight current menu item
-    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-    const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
-        }
-      });
-    }, { rootMargin: '-25% 0px -60% 0px' });
-    sections.forEach(s => navObserver.observe(s));
-
-    // Gentle reduced-motion-aware reveal
-    const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reveals = [...document.querySelectorAll('.reveal')];
-    if (prefersReduced) {
-      reveals.forEach(el => el.classList.add('visible'));
-    } else {
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      reveals.forEach(el => revealObserver.observe(el));
-    }
-
-    // Subtle molecular network canvas in hero
-    (() => {
-      const hero = document.getElementById('top');
-      if (!hero) return;
-      const c = document.createElement('canvas');
-      const x = c.getContext('2d');
-      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.28;pointer-events:none';
-      hero.prepend(c);
-      let pts = [];
-      function size() {
-        c.width = hero.clientWidth;
-        c.height = hero.clientHeight;
-        pts = Array.from({ length: Math.min(65, Math.floor(c.width / 15)) }, () => ({
-          x: Math.random() * c.width,
-          y: Math.random() * c.height,
-          u: Math.random() * 0.35 - 0.175,
-          v: Math.random() * 0.35 - 0.175
-        }));
-      }
-      function draw() {
-        x.clearRect(0, 0, c.width, c.height);
-        const col = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
-        x.fillStyle = x.strokeStyle = col;
-        pts.forEach((p, i) => {
-          if (!prefersReduced) {
-            p.x += p.u;
-            p.y += p.v;
-            if (p.x < 0 || p.x > c.width) p.u *= -1;
-            if (p.y < 0 || p.y > c.height) p.v *= -1;
-          }
-          x.beginPath();
-          x.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
-          x.fill();
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j];
-            if (Math.hypot(p.x - q.x, p.y - q.y) < 110) {
-              x.beginPath();
-              x.moveTo(p.x, p.y);
-              x.lineTo(q.x, q.y);
-              x.stroke();
-            }
-          }
-        });
-        if (!prefersReduced) requestAnimationFrame(draw);
-      }
-      addEventListener('resize', () => { size(); if (prefersReduced) draw(); });
-      size();
-      draw();
-    })();
-  </script>
-  <script src="js/app.js?v=1"></script>
+</div>
 </body>
 </html>
