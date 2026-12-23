@@ -1,0 +1,190 @@
+{
+ "publications": [
+  {
+   "year": 2026,
+   "tags": [
+    "viral"
+   ],
+   "authors": "Gaur M, et al.",
+   "title": "Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus",
+   "venue": "ACS Omega 11, 11068–11081"
+  },
+  {
+   "year": 2026,
+   "tags": [
+    "viral",
+    "drug discovery"
+   ],
+   "authors": "Gaur M, Dash RN, Subudhi BB",
+   "title": "Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein: an in silico approach for drug repurposing",
+   "venue": "Comput. Biol. Chem. 120, 108737"
+  },
+  {
+   "year": 2025,
+   "tags": [
+    "drug discovery"
+   ],
+   "authors": "Moharana AK, Gaur M, et al.",
+   "title": "Network pharmacology, molecular docking and in vivo-based analysis of MBZM-N-IBT for arthritis",
+   "venue": "Curr. Comput. Aided Drug Des. 21(2), 194–210"
+  },
+  {
+   "year": 2025,
+   "tags": [
+    "drug discovery"
+   ],
+   "authors": "Pati A, Gaur M, et al.",
+   "title": "Drug target screening for rheumatoid arthritis by Curcuma caesia through computational approach",
+   "venue": "Curr. Plant Biol. 42, 100468"
+  },
+  {
+   "year": 2025,
+   "tags": [
+    "amr"
+   ],
+   "authors": "Vitthal TK, et al., Gaur M, et al.",
+   "title": "Cinnamic acid-derived carbon dots synergise the ciprofloxacin effect against Staphylococcus aureus and promote its skin permeability",
+   "venue": "Mater. Adv."
+  },
+  {
+   "year": 2024,
+   "tags": [
+    "amr",
+    "drug discovery"
+   ],
+   "authors": "Sahoo M, Behera DU, Gaur M, Subudhi E",
+   "title": "Docking, molecular dynamics and MM/PBSA analysis of ginger phytocompounds as AcrB inhibitors against multidrug-resistant Klebsiella pneumoniae",
+   "venue": "J. Biomol. Struct. Dyn., 1–17"
+  },
+  {
+   "year": 2024,
+   "tags": [
+    "amr",
+    "drug discovery"
+   ],
+   "authors": "Behera DU, Gaur M, et al.",
+   "title": "Pharmacophore models for AcrB and identification of adjuvant candidates for overcoming efflux-mediated colistin resistance",
+   "venue": "RSC Med. Chem. 15, 127–138"
+  },
+  {
+   "year": 2023,
+   "tags": [
+    "viral",
+    "drug discovery"
+   ],
+   "authors": "Sahu A, Gaur M, et al.",
+   "title": "Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them",
+   "venue": "Comput. Biol. Med. 161, 106971"
+  },
+  {
+   "year": 2023,
+   "tags": [
+    "amr",
+    "genomics"
+   ],
+   "authors": "Sahoo RK, Gaur M, et al.",
+   "title": "Genomic insight of extremely drug-resistant Klebsiella pneumoniae ST5378 from a paediatric bloodstream infection",
+   "venue": "J. Glob. Antimicrob. Resist. 33, 227–230"
+  },
+  {
+   "year": 2023,
+   "tags": [
+    "amr",
+    "genomics"
+   ],
+   "authors": "Dey S, Gaur M, et al.",
+   "title": "Evolutionary dynamics of high-risk Klebsiella pneumoniae ST147 clones: comparative pangenome analysis",
+   "venue": "Genes 14, 1037"
+  },
+  {
+   "year": 2023,
+   "tags": [
+    "amr",
+    "genomics"
+   ],
+   "authors": "Kumari KS, Dixit S, Gaur M, et al.",
+   "title": "Taxonomic assignment-based genome reconstruction from apical periodontal metagenomes to identify antibiotic resistance and virulence factors",
+   "venue": "Life 13, 194"
+  },
+  {
+   "year": 2022,
+   "tags": [
+    "amr",
+    "genomics"
+   ],
+   "authors": "Gaur M, et al.",
+   "title": "Characterization and comparative genomic analysis of a highly colistin-resistant Chryseobacterium gallinarum",
+   "venue": "Front. Cell. Infect. Microbiol. 12, 933006"
+  },
+  {
+   "year": 2021,
+   "tags": [
+    "genomics"
+   ],
+   "authors": "Dixit S, Gaur M, et al.",
+   "title": "Bacterial diversity and CAZyme potential in a Pandanus-rich thermal spring cluster of India",
+   "venue": "Front. Microbiol. 12"
+  },
+  {
+   "year": 2015,
+   "tags": [
+    "genomics"
+   ],
+   "authors": "Gaur M, Das A, Subudhi E",
+   "title": "High quality SNPs/Indels mining and characterization in ginger from ESTs database",
+   "venue": "Bioinformation 11, 85–89"
+  },
+  {
+   "year": 2014,
+   "tags": [
+    "drug discovery"
+   ],
+   "authors": "Tewatia P, Agrawal N, Gaur M, Sahi S",
+   "title": "Conformational perturbations of novel agonists with the β3-adrenergic receptor using molecular dynamics simulations",
+   "venue": "Biochimie 101, 168–182"
+  }
+ ],
+ "repos": [
+  {
+   "name": "smarttlc-analyzer",
+   "tags": [
+    "Python"
+   ],
+   "url": "https://github.com/mgaurlab/smarttlc-analyzer",
+   "description": "Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting."
+  },
+  {
+   "name": "labmem",
+   "tags": [
+    "Python",
+    "Linux/Shell"
+   ],
+   "url": "https://github.com/mgaurlab/labmem",
+   "description": "Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations."
+  },
+  {
+   "name": "important_scientific_templates",
+   "tags": [
+    "Templates"
+   ],
+   "url": "https://github.com/mgaurlab/important_scientific_templates",
+   "description": "Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent."
+  },
+  {
+   "name": "cqd_builder",
+   "tags": [
+    "Python"
+   ],
+   "url": "https://github.com/mgaurlab/cqd_builder",
+   "description": "Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT."
+  },
+  {
+   "name": "pdb2fasta",
+   "tags": [
+    "Rust"
+   ],
+   "url": "https://github.com/mgaurlab/pdb2fasta",
+   "description": "Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines."
+  }
+ ]
+}

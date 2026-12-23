@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Mahendra Gaur | Computational Biologist</title>
   <meta name="description" content="Mahendra Gaur: genomics, multi-omics and computational drug discovery.">
+  <meta property="og:title" content="Mahendra Gaur | Computational Biologist">
+  <meta property="og:description" content="Genomics, multi-omics and computational drug discovery.">
+  <meta property="og:type" content="website"><meta property="og:url" content="https://mgaurlab.github.io/">
+  <meta property="og:image" content="https://mgaurlab.github.io/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://mgaurlab.github.io/">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -285,6 +290,13 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       *, *::before, *::after { transition: none !important; }
     }
+    .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem;align-items:center}
+    .filters select,.filters input,.filters button{font:inherit;padding:.35rem .6rem;border:1px solid var(--al);border-radius:6px;background:var(--card);color:var(--fg)}
+    .filters button[aria-pressed="true"]{background:var(--ac);color:var(--bg)}
+    .tag{font-size:.85rem;margin-right:.6rem}
+    .flow{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}
+    .flow li{border:1px solid var(--ac);border-radius:6px;padding:.3rem .7rem;margin:0}
+    .flow li:not(:last-child)::after{content:" →";color:var(--ac)}
   </style>
 </head>
 <body>
@@ -299,6 +311,8 @@
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
+        <a href="cv.html">CV</a>
+        <a href="tags.html">Tags</a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
       </div>
     </div>
@@ -312,6 +326,7 @@
         <p>I study drug-resistant pathogens and search for new uses of existing drugs, using genome analysis, molecular docking, molecular dynamics and quantum chemistry.</p>
         <a class="btn fill" href="mailto:mahendra.gbu@gmail.com">Email me</a>
         <a class="btn" href="Mahendra_Gaur_CV.pdf" download>Download CV</a>
+        <button type="button" class="btn" id="copy-email" style="background:none;color:var(--ac);font:inherit;font-weight:600;cursor:pointer">Copy email</button>
       </div>
       <div class="hero-media">
         <div class="photo">MG<img src="photo.jpg" alt="Mahendra Gaur" onerror="this.remove()"></div>
@@ -330,6 +345,9 @@
 
       <h3>Beyond the laboratory</h3>
       <p>Outside research, I enjoy reading classical Indian literature and regional history, building small open-source utilities for lab workflows, sharing concise science and history threads on X, and taking a quiet tea break away from the workstation.</p>
+
+      <h3>How an analysis proceeds</h3>
+      <ol class="flow"><li>Question</li><li>Genome or structure data</li><li>Quality control</li><li>Annotation or docking</li><li>Molecular dynamics or comparison</li><li>Validation and report</li></ol>
 
       <div class="grid">
         <div class="card">
@@ -488,7 +506,14 @@
         <i style="flex:1;opacity:.2"></i>
       </div>
       <p class="mu">From left: 43 research articles, 8 book chapters, 4 Data in Brief, 1 conference article, 1 preprint.</p>
-      <ul>
+      <h3>Selected publications</h3>
+      <div class="filters" id="pub-filters" hidden>
+        <select id="f-year" aria-label="Year"><option value="">All years</option></select>
+        <select id="f-topic" aria-label="Topic"><option value="">All topics</option></select>
+        <input id="f-q" type="search" placeholder="Search titles or authors" aria-label="Search publications">
+        <span class="mu" id="f-count" aria-live="polite"></span>
+      </div>
+      <ul id="pub-list">
         <li>Gaur M, et al. (2026). Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus. <i>ACS Omega</i> 11, 11068–11081.</li>
         <li>Gaur M, Dash RN, Subudhi BB (2026). Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein. <i>Comput. Biol. Chem.</i> 120, 108737.</li>
         <li>Sahu A, Gaur M, et al. (2023). Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them. <i>Comput. Biol. Med.</i> 161, 106971.</li>
@@ -499,6 +524,7 @@
 
     <section id="projects" class="reveal">
       <h2>Projects@GitHub</h2>
+      <div class="filters" id="repo-filters"></div>
       <div class="grid" id="repos">
         <a class="card" href="https://github.com/mgaurlab/smarttlc-analyzer">
           <h3>smarttlc-analyzer</h3>
@@ -534,6 +560,7 @@
       <a class="btn" href="https://www.researchgate.net/profile/Mahendra-Gaur">ResearchGate</a>
       <a class="btn" href="https://vidwan.inflibnet.ac.in/profile/757780">Vidwan</a>
       <form action="https://api.web3forms.com/submit" method="POST" class="card" style="margin-top:1.25rem;max-width:34rem;">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
   <input type="hidden" name="access_key" value="05dc56e1-328f-4127-a213-57ea69a4aefe">
   <h3 style="margin-bottom:.75rem;">Send a message or feedback</h3>
   <label style="display:block;margin-bottom:.6rem;">
@@ -570,7 +597,7 @@
 
     // Theme toggle with localStorage persistence
     const themeBtn = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme');
+    let savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
     if (savedTheme === 'light' || savedTheme === 'dark') {
       document.documentElement.setAttribute('data-theme', savedTheme);
     }
@@ -587,7 +614,7 @@
       const isDark = current ? current === 'dark' : prefersDark;
       const next = isDark ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
       syncThemeLabel();
     });
 
@@ -629,41 +656,6 @@
       }, { threshold: 0.08 });
       reveals.forEach(el => revealObserver.observe(el));
     }
-
-    // Fetch GitHub repositories & apply external-link attributes (preserving custom intros)
-    const REPO_OVERRIDES = {
-      'smarttlc-analyzer': 'Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting.',
-      'labmem': 'Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations.',
-      'important_scientific_templates': 'Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent.',
-      'cqd_builder': 'Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT.',
-      'pdb2fasta': 'Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines.'
-    };
-    const FEATURED_REPOS = Object.keys(REPO_OVERRIDES);
-
-    fetch('https://api.github.com/users/mgaurlab/repos?sort=updated&per_page=30')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        const byName = new Map(
-          d.filter(r => !r.fork && !r.name.endsWith('.github.io')).map(r => [r.name, r])
-        );
-        const list = FEATURED_REPOS.map(name => byName.get(name)).filter(Boolean);
-        if (!list.length) return;
-        const box = document.getElementById('repos');
-        box.textContent = '';
-        list.forEach(r => {
-          const a = document.createElement('a');
-          a.className = 'card';
-          a.href = r.html_url;
-          const h = document.createElement('h3');
-          h.textContent = r.name;
-          const p = document.createElement('p');
-          p.textContent = REPO_OVERRIDES[r.name] || r.description || r.language || '';
-          a.append(h, p);
-          box.append(a);
-        });
-        secureExternalLinks(box);
-      })
-      .catch(() => {});
 
     // Subtle molecular network canvas in hero
     (() => {
@@ -715,5 +707,6 @@
       draw();
     })();
   </script>
+  <script src="js/app.js?v=1"></script>
 </body>
 </html>
